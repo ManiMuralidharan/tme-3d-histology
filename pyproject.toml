@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tme3d"
+version = "0.1.0"
+description = "3D histology of the tumour microenvironment: section registration, segmentation and spatial TME features"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Muralidharan Mani"}]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.23", "scipy>=1.9", "scikit-image>=0.20", "scikit-learn>=1.2", "pandas>=1.5", "tifffile>=2022.5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+tme3d = "tme3d.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

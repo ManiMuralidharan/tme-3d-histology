@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use tme-3d-histology in your research, please cite it as below."
+type: software
+title: "tme-3d-histology: 3D reconstruction and spatial analysis of the tumour microenvironment from serial sections"
+abstract: >-
+  Aligns serial multiplex tissue sections into a 3D volume, segments tumour, immune and vessel compartments, and measures tumour-microenvironment features in 3D: immune densities in core, invasive margin and stroma, inflamed / excluded / desert phenotype, infiltration depth and profile, vessel proximity and tertiary-lymphoid-structure-like immune clusters. It also quantifies how often a single 2D section misclassifies the 3D immune phenotype.
+authors:
+  - family-names: Mani
+    given-names: Muralidharan
+    affiliation: "University of Wisconsin-Madison"
+    orcid: "https://orcid.org/0000-0002-1194-3616"
+version: 0.1.0
+date-released: 2026-12-04
+license: MIT
+repository-code: "https://github.com/ManiMuralidharan/tme-3d-histology"
+keywords:
+  - 3D histology
+  - tumour microenvironment
+  - multiplex immunofluorescence
+  - image registration
+  - immune infiltration
