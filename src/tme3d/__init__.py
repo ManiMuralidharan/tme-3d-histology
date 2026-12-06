@@ -16,4 +16,4 @@ from .synthetic import make_synthetic_sample
 __all__ = ["load_stack", "parse_channels", "register_stack", "segment_compartment", "detect_cells",
            "tme_features", "infiltration_profile", "classify_phenotype", "run_sample",
            "make_synthetic_sample"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

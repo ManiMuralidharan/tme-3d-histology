@@ -52,5 +52,9 @@ def detect_cells(volume: np.ndarray, voxel_size=(1.0, 1.0, 1.0), cell_radius_um:
     if smooth.max() <= 0:
         return np.zeros((0, 3), dtype=int)
     md_um = min_distance_um if min_distance_um is not None else cell_radius_um * 1.5
-    md = max(1, int(round(md_um / min(voxel_size))))
-    return peak_local_max(smooth, min_distance=md, threshold_rel=threshold_rel, exclude_border=False)
+    # suppression neighbourhood in micrometres per axis (sections are usually much thicker than
+    # the in-plane pixel, so a voxel-count distance would over-suppress along z)
+    rad = [max(1, int(round(md_um / v))) for v in voxel_size]
+    grids = np.meshgrid(*[np.arange(-r, r + 1) * v for r, v in zip(rad, voxel_size)], indexing="ij")
+    footprint = sum(g ** 2 for g in grids) <= max(md_um, max(voxel_size)) ** 2
+    return peak_local_max(smooth, footprint=footprint, threshold_rel=threshold_rel, exclude_border=False)
